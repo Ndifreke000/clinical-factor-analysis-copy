@@ -9,7 +9,7 @@ LABELS <- c(age = "Age", sex = "Sex", chest_pain = "Type of chest pain", blood_p
             cholesterol = "Cholesterol", high_sugar = "High blood sugar", resting_ecg = "Resting ECG",
             max_heart_rate = "Highest heart rate", exercise_pain = "Chest pain on exercise",
             st_depression = "ST depression on exercise", st_slope = "ST slope on exercise",
-            vessels = "Blocked vessels seen on X-ray", thallium_scan = "Thallium scan")
+            vessels = "Vessels seen on X-ray", thallium_scan = "Thallium scan")
 
 download_data <- function(dir = "data") {
   dir.create(dir, showWarnings = FALSE)

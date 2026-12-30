@@ -29,7 +29,7 @@ write_report <- function(out, r) {
   o <- r$odds
   o$name <- vapply(o$term, term_name, "")
   numeric_terms <- o$term %in% names(LABELS)
-  o$clear <- r$tests$p_adjusted[match(vapply(o$term, function(t) names(LABELS)[startsWith(t, names(LABELS))][1], ""), r$tests$factor)] < 0.05
+  o$clear <- r$tests$p_adjusted[match(vapply(o$term, function(t) names(LABELS)[startsWith(t, names(LABELS))][1], ""), r$tests$factor)] < 0.05 & (o$low > 1 | o$high < 1)
   shown <- o[!numeric_terms, ]
   save("odds.png", ggplot(shown, aes(odds, reorder(name, odds), colour = clear)) + geom_vline(xintercept = 1, colour = "#8b90a3") +
     geom_linerange(aes(xmin = low, xmax = high), linewidth = .8) + geom_point(size = 3) + scale_x_log10() +
@@ -49,7 +49,7 @@ write_report <- function(out, r) {
            ifelse(r$fill$kind == "share right", pct(r$fill$simple), sprintf("%.2f", r$fill$simple)), ifelse(r$fill$kind == "share right", pct(r$fill$mice), sprintf("%.2f", r$fill$mice))), "",
     "Errors are in standard deviations, so 1.00 is no better than always guessing the average.", "",
     "## Which factors are linked with heart disease?", "",
-    sprintf("Tested together, with the hospital taken into account, and corrected for %d tests. %d show a clear link: %s.", nrow(r$tests), length(clear), paste(tolower(LABELS[clear]), collapse = ", ")), "",
+    sprintf("Tested together, with the hospital taken into account, and corrected for %d tests. %d show a clear link: %s.", nrow(r$tests), length(clear), paste(sub("^([A-Z])([a-z])", "\\L\\1\\2", LABELS[clear], perl = TRUE), collapse = ", ")), "",
     row_md("Factor", "p-value", "Corrected p-value"), "|---|---|---|", row_md(LABELS[r$tests$factor], p_text(r$tests$p), p_text(r$tests$p_adjusted)), "",
     "![Odds ratios](odds.png)", "",
     "For the measured numbers, the odds change by this much for each unit:", "", row_md("Factor", "Odds ratio", "95% range"), "|---|---|---|",
@@ -59,5 +59,6 @@ write_report <- function(out, r) {
     row_md(h$hospital, h$patients, pct(h$sick), pct(h$predicted), sprintf("**%.2f** (%.2f to %.2f)", h$auc, h$low, h$high), sprintf("%.2f", h$auc_simple), sprintf("%.2f", h$auc_age_sex)), "",
     "![What the model needs most](importance.png)", "")
   writeLines(lines, file.path(out, "README.md"))
+  r$gaps <- as.data.frame(r$gaps)
   write_json(r, file.path(out, "results.json"), pretty = TRUE, digits = 5, auto_unbox = TRUE)
 }

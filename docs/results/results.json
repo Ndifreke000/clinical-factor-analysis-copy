@@ -1,0 +1,372 @@
+{
+  "patients": 918,
+  "sick": 0.55338,
+  "no_gaps_all": 299,
+  "no_gaps": 462,
+  "missing": [0, 0, 0, 0.06536, 0.21895, 0.09804, 0.00218, 0.05991, 0.05991, 0.06754, 0.33442, 0.6634, 0.52723],
+  "gaps": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0132, 0.0066],
+    [0, 0, 0, 0.00341, 0.07509, 0.0273, 0.00341, 0.00341, 0.00341, 0, 0.64505, 0.98976, 0.90444],
+    [0, 0, 0, 0.01626, 1, 0.60976, 0.00813, 0.00813, 0.00813, 0.04878, 0.13821, 0.95935, 0.42276],
+    [0, 0, 0, 0.28643, 0.28141, 0.03518, 0, 0.26633, 0.26633, 0.28141, 0.50754, 0.98995, 0.82915]
+  ],
+  "factors": ["age", "sex", "chest_pain", "blood_pressure", "cholesterol", "high_sugar", "resting_ecg", "max_heart_rate", "exercise_pain", "st_depression", "st_slope"],
+  "left_out": ["vessels", "thallium_scan"],
+  "fill": [
+    {
+      "column": "chest_pain",
+      "kind": "share right",
+      "simple": 0.54505,
+      "mice": 0.52967
+    },
+    {
+      "column": "exercise_pain",
+      "kind": "share right",
+      "simple": 0.63256,
+      "mice": 0.74012
+    },
+    {
+      "column": "high_sugar",
+      "kind": "share right",
+      "simple": 0.82744,
+      "mice": 0.79573
+    },
+    {
+      "column": "resting_ecg",
+      "kind": "share right",
+      "simple": 0.60769,
+      "mice": 0.54176
+    },
+    {
+      "column": "sex",
+      "kind": "share right",
+      "simple": 0.77473,
+      "mice": 0.73681
+    },
+    {
+      "column": "st_slope",
+      "kind": "share right",
+      "simple": 0.56393,
+      "mice": 0.60492
+    },
+    {
+      "column": "age",
+      "kind": "typical error",
+      "simple": 0.98659,
+      "mice": 0.9644
+    },
+    {
+      "column": "blood_pressure",
+      "kind": "typical error",
+      "simple": 1.01369,
+      "mice": 1.07478
+    },
+    {
+      "column": "cholesterol",
+      "kind": "typical error",
+      "simple": 0.98772,
+      "mice": 1.05522
+    },
+    {
+      "column": "max_heart_rate",
+      "kind": "typical error",
+      "simple": 1.01676,
+      "mice": 0.89893
+    },
+    {
+      "column": "st_depression",
+      "kind": "typical error",
+      "simple": 1.05777,
+      "mice": 0.94009
+    }
+  ],
+  "odds": [
+    {
+      "term": "age",
+      "odds": 1.01666,
+      "low": 0.99049,
+      "high": 1.04352,
+      "p": 0.21411
+    },
+    {
+      "term": "sexmale",
+      "odds": 4.08416,
+      "low": 2.41261,
+      "high": 6.9138,
+      "p": 1.94599e-07
+    },
+    {
+      "term": "chest_paintypical angina",
+      "odds": 1.15964,
+      "low": 0.50752,
+      "high": 2.64968,
+      "p": 0.72508
+    },
+    {
+      "term": "chest_painatypical angina",
+      "odds": 0.59136,
+      "low": 0.30761,
+      "high": 1.13682,
+      "p": 0.11502
+    },
+    {
+      "term": "chest_painno symptoms",
+      "odds": 3.98158,
+      "low": 2.47565,
+      "high": 6.40357,
+      "p": 1.5809e-08
+    },
+    {
+      "term": "blood_pressure",
+      "odds": 1.00586,
+      "low": 0.99388,
+      "high": 1.01797,
+      "p": 0.33869
+    },
+    {
+      "term": "cholesterol",
+      "odds": 1.00424,
+      "low": 1.00045,
+      "high": 1.00805,
+      "p": 0.02842
+    },
+    {
+      "term": "high_sugaryes",
+      "odds": 1.67152,
+      "low": 0.94009,
+      "high": 2.97205,
+      "p": 0.08012
+    },
+    {
+      "term": "resting_ecgST-T change",
+      "odds": 0.95172,
+      "low": 0.53139,
+      "high": 1.70454,
+      "p": 0.86768
+    },
+    {
+      "term": "resting_ecgenlarged heart",
+      "odds": 1.06266,
+      "low": 0.61628,
+      "high": 1.83236,
+      "p": 0.82675
+    },
+    {
+      "term": "max_heart_rate",
+      "odds": 0.9931,
+      "low": 0.98296,
+      "high": 1.00335,
+      "p": 0.1862
+    },
+    {
+      "term": "exercise_painyes",
+      "odds": 2.66561,
+      "low": 1.69676,
+      "high": 4.18767,
+      "p": 0.00002
+    },
+    {
+      "term": "st_depression",
+      "odds": 1.83805,
+      "low": 1.45339,
+      "high": 2.32451,
+      "p": 4.76252e-07
+    },
+    {
+      "term": "st_slopeflat",
+      "odds": 2.54776,
+      "low": 1.44548,
+      "high": 4.49063,
+      "p": 0.00132
+    },
+    {
+      "term": "st_slopedown",
+      "odds": 0.94912,
+      "low": 0.36914,
+      "high": 2.44036,
+      "p": 0.91341
+    }
+  ],
+  "tests": [
+    {
+      "factor": "chest_pain",
+      "p": 5.90224e-12,
+      "p_adjusted": 6.49246e-11
+    },
+    {
+      "factor": "sex",
+      "p": 1.93975e-07,
+      "p_adjusted": 1.93975e-06
+    },
+    {
+      "factor": "st_depression",
+      "p": 4.7088e-07,
+      "p_adjusted": 4.23792e-06
+    },
+    {
+      "factor": "exercise_pain",
+      "p": 0.00002,
+      "p_adjusted": 0.00018
+    },
+    {
+      "factor": "st_slope",
+      "p": 0.00121,
+      "p_adjusted": 0.00848
+    },
+    {
+      "factor": "cholesterol",
+      "p": 0.02841,
+      "p_adjusted": 0.17045
+    },
+    {
+      "factor": "high_sugar",
+      "p": 0.0801,
+      "p_adjusted": 0.40051
+    },
+    {
+      "factor": "max_heart_rate",
+      "p": 0.18618,
+      "p_adjusted": 0.74472
+    },
+    {
+      "factor": "age",
+      "p": 0.2141,
+      "p_adjusted": 0.74472
+    },
+    {
+      "factor": "blood_pressure",
+      "p": 0.33867,
+      "p_adjusted": 0.74472
+    },
+    {
+      "factor": "resting_ecg",
+      "p": 0.95639,
+      "p_adjusted": 0.95639
+    }
+  ],
+  "hospitals": [
+    {
+      "hospital": "Cleveland",
+      "patients": 303,
+      "sick": 0.45875,
+      "auc": 0.8655,
+      "low": 0.82044,
+      "high": 0.90193,
+      "auc_simple": 0.86134,
+      "auc_age_sex": 0.71078,
+      "predicted": 0.53285
+    },
+    {
+      "hospital": "Budapest",
+      "patients": 293,
+      "sick": 0.36177,
+      "auc": 0.86999,
+      "low": 0.82639,
+      "high": 0.91061,
+      "auc_simple": 0.85758,
+      "auc_age_sex": 0.67995,
+      "predicted": 0.5192
+    },
+    {
+      "hospital": "Switzerland",
+      "patients": 123,
+      "sick": 0.93496,
+      "auc": 0.775,
+      "low": 0.55976,
+      "high": 0.96413,
+      "auc_simple": 0.77609,
+      "auc_age_sex": 0.50109,
+      "predicted": 0.61564
+    },
+    {
+      "hospital": "Long Beach",
+      "patients": 199,
+      "sick": 0.74372,
+      "auc": 0.72205,
+      "low": 0.64348,
+      "high": 0.79744,
+      "auc_simple": 0.719,
+      "auc_age_sex": 0.6138,
+      "predicted": 0.72379
+    }
+  ],
+  "importance": [
+    {
+      "factor": "chest_pain",
+      "drop": 0.09739,
+      "worst": 0.07493,
+      "best": 0.12674,
+      "_row": "chest_pain"
+    },
+    {
+      "factor": "exercise_pain",
+      "drop": 0.03209,
+      "worst": 0.0067,
+      "best": 0.09848,
+      "_row": "exercise_pain"
+    },
+    {
+      "factor": "st_depression",
+      "drop": 0.01995,
+      "worst": 0.00163,
+      "best": 0.03264,
+      "_row": "st_depression"
+    },
+    {
+      "factor": "sex",
+      "drop": 0.01159,
+      "worst": -0.00446,
+      "best": 0.0239,
+      "_row": "sex"
+    },
+    {
+      "factor": "age",
+      "drop": 0.00949,
+      "worst": 0.00195,
+      "best": 0.02011,
+      "_row": "age"
+    },
+    {
+      "factor": "max_heart_rate",
+      "drop": 0.00657,
+      "worst": 0.0015,
+      "best": 0.01163,
+      "_row": "max_heart_rate"
+    },
+    {
+      "factor": "blood_pressure",
+      "drop": 0.00646,
+      "worst": -0.00048,
+      "best": 0.02217,
+      "_row": "blood_pressure"
+    },
+    {
+      "factor": "cholesterol",
+      "drop": 0.00436,
+      "worst": 0.00101,
+      "best": 0.00652,
+      "_row": "cholesterol"
+    },
+    {
+      "factor": "st_slope",
+      "drop": 0.00229,
+      "worst": -0.00152,
+      "best": 0.00877,
+      "_row": "st_slope"
+    },
+    {
+      "factor": "resting_ecg",
+      "drop": 0.00113,
+      "worst": -0.00268,
+      "best": 0.00301,
+      "_row": "resting_ecg"
+    },
+    {
+      "factor": "high_sugar",
+      "drop": -0.00128,
+      "worst": -0.00337,
+      "best": 0.00042,
+      "_row": "high_sugar"
+    }
+  ]
+}
