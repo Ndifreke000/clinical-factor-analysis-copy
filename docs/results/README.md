@@ -8,7 +8,7 @@ Written by `run.R`. Every number below comes from the run.
 
 ![Missing values by hospital](gaps.png)
 
-Blocked vessels seen on X-ray and Thallium scan are over half empty, so they are left out of everything below.
+Vessels seen on X-ray and Thallium scan are over half empty, so they are left out of everything below.
 
 ## Does the filling work?
 
@@ -32,7 +32,7 @@ Errors are in standard deviations, so 1.00 is no better than always guessing the
 
 ## Which factors are linked with heart disease?
 
-Tested together, with the hospital taken into account, and corrected for 11 tests. 5 show a clear link: type of chest pain, sex, st depression on exercise, chest pain on exercise, st slope on exercise.
+Tested together, with the hospital taken into account, and corrected for 11 tests. 5 show a clear link: type of chest pain, sex, ST depression on exercise, chest pain on exercise, ST slope on exercise.
 
 | Factor | p-value | Corrected p-value |
 |---|---|---|
