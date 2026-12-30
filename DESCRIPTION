@@ -1,0 +1,5 @@
+Package: clinicalfactors
+Title: Which Factors Matter Most for Heart Disease When Data Is Missing
+Version: 1.0.0
+License: MIT
+Imports: mice, ranger, ggplot2, jsonlite, broom, mitml
